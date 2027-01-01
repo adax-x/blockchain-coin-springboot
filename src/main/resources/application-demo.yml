@@ -1,0 +1,5 @@
+# demo 演示专用配置：独立账本、更低难度（更快出块），不污染正式账本
+blockchain:
+  difficulty: 1
+  storage:
+    path: data/demo/snapshot.json

@@ -1,0 +1,11 @@
+services:
+  blockchain-coin:
+    build: .
+    container_name: blockchain-coin
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+    environment:
+      # 可选：以 Base64(PKCS#8) 提供创世私钥；不配置则首次启动自动生成并写入 data/genesis.key
+      GENESIS_PRIVATE_KEY: ${GENESIS_PRIVATE_KEY:-}

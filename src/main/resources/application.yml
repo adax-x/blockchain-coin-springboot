@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: blockchain-coin
+
+# 区块链配置（敏感值走环境变量，不得硬编码）
+blockchain:
+  # 链标识，纳入交易签名规范化串
+  chain-id: blockchain-coin
+  # PoW 难度：十六进制哈希前导 0 字符个数（演示用，勿设置过大）
+  difficulty: 2
+  storage:
+    # 单文件快照路径（相对工作目录）
+    path: data/blockchain-snapshot.json
+  genesis:
+    # 创世地址（可选，配置后用于校验创世私钥派生地址是否一致）
+    address: ""
+    # 创世账户初始余额（整数最小单位）
+    balance: 1000000
+
+# OpenAPI/Swagger 文档
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
